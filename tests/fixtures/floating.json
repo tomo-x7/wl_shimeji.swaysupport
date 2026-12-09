@@ -1,0 +1,6 @@
+{"type":"root","nodes":[{"type":"output","nodes":[{"type":"workspace","nodes":[],
+  "floating_nodes":[
+    {"type":"floating_con","id":4294967297,"window":2097153,"app_id":null,"focused":true,"visible":true,
+     "rect":{"x":100,"y":200,"width":640,"height":480}}
+  ]
+}]}]}

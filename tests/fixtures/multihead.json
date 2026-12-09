@@ -1,0 +1,14 @@
+{"type":"root","nodes":[
+  {"type":"output","name":"DP-1","scale":2,"rect":{"x":0,"y":0,"width":1920,"height":1080},"nodes":[
+    {"type":"workspace","nodes":[
+      {"type":"con","id":3,"app_id":"foot","focused":false,"visible":true,
+       "rect":{"x":0,"y":24,"width":900,"height":600}}
+    ]}
+  ]},
+  {"type":"output","name":"DP-2","scale":1.25,"rect":{"x":-1920,"y":-200,"width":1920,"height":1080},"nodes":[
+    {"type":"workspace","nodes":[
+      {"type":"con","id":5,"app_id":"firefox","focused":true,"visible":true,
+       "rect":{"x":-1700,"y":-120,"width":800,"height":650}}
+    ]}
+  ]}
+]}

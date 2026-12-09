@@ -1,0 +1,6 @@
+{"type":"root","nodes":[{"type":"output","nodes":[{"type":"workspace","nodes":[
+  {"type":"con","nodes":[
+    {"type":"con","id":12345,"name":"日本語のタイトル","app_id":null,"shell":"xdg_shell","focused":true,"visible":true,
+     "rect":{"x":100,"y":200,"width":1280,"height":720}}
+  ]}
+]}]}]}
