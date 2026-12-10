@@ -67,7 +67,7 @@ static bool read_coordinate(json_object *rect, const char *key, int32_t *coordin
     return true;
 }
 
-static bool read_view(json_object *node, window_state_t *state)
+static bool read_view(json_object *node, size_t titlebar_rows, window_state_t *state)
 {
     json_object *type = field(node, "type");
     if ((!string_is(type, "con") && !string_is(type, "floating_con")) ||
@@ -96,24 +96,39 @@ static bool read_view(json_object *node, window_state_t *state)
         (int64_t)view.y + view.height > INT32_MAX)
         return false;
 
+    int32_t titlebar_height;
+    json_object *decoration = field(node, "deco_rect");
+    if (json_object_is_type(decoration, json_type_object) &&
+        read_coordinate(decoration, "height", &titlebar_height) && titlebar_height > 0) {
+        /* Sway omits the titlebar rows from the top of the IPC rect. */
+        int64_t decoration_height = (int64_t)titlebar_height * (int64_t)titlebar_rows;
+        if ((int64_t)view.y - decoration_height < INT32_MIN ||
+            (int64_t)view.height + decoration_height > INT32_MAX)
+            return false;
+        view.y = (int64_t)view.y - decoration_height;
+        view.height = (int64_t)view.height + decoration_height;
+    }
+
     *state = view;
     return true;
 }
 
-static bool find_view(json_object *node, window_state_t *state)
+static bool find_view(json_object *node, size_t titlebar_rows, window_state_t *state)
 {
     if (!json_object_is_type(node, json_type_object))
         return false;
-    if (read_view(node, state))
+    if (read_view(node, titlebar_rows, state))
         return true;
 
     const char *child_keys[] = { "nodes", "floating_nodes" };
+    bool stacked = string_is(field(node, "layout"), "stacked");
     for (size_t key = 0; key < sizeof(child_keys) / sizeof(child_keys[0]); ++key) {
         json_object *children = field(node, child_keys[key]);
         if (!json_object_is_type(children, json_type_array))
             continue;
-        for (size_t i = 0; i < json_object_array_length(children); ++i)
-            if (find_view(json_object_array_get_idx(children, i), state))
+        size_t count = json_object_array_length(children);
+        for (size_t i = 0; i < count; ++i)
+            if (find_view(json_object_array_get_idx(children, i), stacked ? count : 1, state))
                 return true;
     }
     return false;
@@ -126,7 +141,7 @@ bool tree_read(const char *data, size_t length, window_state_t *state)
     bool valid = root && string_is(field(root, "type"), "root") &&
                  json_object_is_type(field(root, "nodes"), json_type_array);
     if (valid)
-        find_view(root, state);
+        find_view(root, 1, state);
     json_object_put(root);
     return valid;
 }

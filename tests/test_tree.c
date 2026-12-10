@@ -24,7 +24,9 @@ int main(void)
     window_state_t state = fixture("tests/fixtures/tiling.json");
     assert(state.active && state.id == 12345 && state.x == 100 && state.width == 1280);
     state = fixture("tests/fixtures/floating.json");
-    assert(state.active && state.id == 4294967297LL && state.y == 200 && state.height == 480);
+    assert(state.active && state.id == 4294967297LL && state.y == 176 && state.height == 504);
+    state = fixture("tests/fixtures/stacked.json");
+    assert(state.active && state.id == 9 && state.y == -120 && state.height == 528);
     state = fixture("tests/fixtures/multihead.json");
     assert(state.active && state.x == -1700 && state.y == -120 && state.width == 800);
     state = fixture("tests/fixtures/empty.json");

@@ -1,0 +1,6 @@
+{"type":"root","nodes":[{"type":"output","nodes":[{"type":"workspace","layout":"stacked","nodes":[
+  {"type":"con","id":8,"shell":"xdg_shell","focused":false,"visible":false},
+  {"type":"con","id":9,"shell":"xdg_shell","focused":true,"visible":true,
+   "rect":{"x":0,"y":-72,"width":640,"height":480},
+   "deco_rect":{"x":0,"y":24,"width":640,"height":24}}
+]}]}]}
